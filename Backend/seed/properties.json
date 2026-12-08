@@ -1,0 +1,931 @@
+[
+{
+  "id": 101,
+  "propertyId": "SMR-0001",
+  "name": "SMR HINI Premium Residential Plots",
+  "location": "Siruthavur, Thiruporur, Chengalpattu, Tamil Nadu",
+  "type": "plot",
+  "listingType": "buy",
+  "propertyType": "Residential Plot",
+  "price": 1800,
+  "priceUnit": "per_sqft",
+  "area": 38337,
+  "areaUnit": "sq.ft",
+  "image": "/assets/SMR_Hini.jpg",
+  "images": [
+    "/assets/SMR_Hini.jpg"
+  ],
+  "videoUrl": "",
+  "postedAt": "2026-11-11",
+  "description": "Premium DTCP-approved residential plots located in Siruthavur Village, Thiruporur Taluk, Chengalpattu District.",
+  "developer": "SMR HINI Properties",
+  "approval": {
+    "type": "DTCP Approved",
+    "approvalNumber": "259/2025"
+  },
+  "surveyNumbers": [
+    "369/2A1",
+    "369/2A2",
+    "369/2A3"
+  ],
+  "totalPlots": 32,
+  "roadDetails": [
+    "24 feet road",
+    "30 feet road",
+    "Existing road approximately 39 feet 6 inches"
+  ],
+  "nearbyLocations": [
+    "Kelambakkam",
+    "Padur",
+    "Thiruporur",
+    "Onir Bypass",
+    "School",
+    "Temple"
+  ],
+  "distanceDetails": [
+    {
+      "place": "Nearby road",
+      "distance": "700 ft from site"
+    }
+  ],
+  "plots": [
+    {
+      "plotNumber": 1,
+      "areaSqFt": 1566,
+      "surveyNumber": "369/2A1"
+    },
+    {
+      "plotNumber": 2,
+      "areaSqFt": 1005,
+      "surveyNumber": "369/2A1"
+    },
+    {
+      "plotNumber": 3,
+      "areaSqFt": 1005,
+      "surveyNumber": "369/2A1"
+    },
+    {
+      "plotNumber": 4,
+      "areaSqFt": 1005,
+      "surveyNumber": "369/2A1"
+    },
+    {
+      "plotNumber": 5,
+      "areaSqFt": 1327,
+      "surveyNumber": "369/2A1"
+    },
+    {
+      "plotNumber": 6,
+      "areaSqFt": 1327,
+      "surveyNumber": "369/2A1"
+    },
+    {
+      "plotNumber": 7,
+      "areaSqFt": 1005,
+      "surveyNumber": "369/2A1"
+    },
+    {
+      "plotNumber": 8,
+      "areaSqFt": 1005,
+      "surveyNumber": "369/2A1"
+    },
+    {
+      "plotNumber": 9,
+      "areaSqFt": 1005,
+      "surveyNumber": "369/2A1"
+    },
+    {
+      "plotNumber": 10,
+      "areaSqFt": 1047,
+      "surveyNumber": "369/2A1"
+    },
+    {
+      "plotNumber": 11,
+      "areaSqFt": 850,
+      "surveyNumber": "369/2A2"
+    },
+    {
+      "plotNumber": 12,
+      "areaSqFt": 1140,
+      "surveyNumber": "369/2A2"
+    },
+    {
+      "plotNumber": 13,
+      "areaSqFt": 1140,
+      "surveyNumber": "369/2A2"
+    },
+    {
+      "plotNumber": 14,
+      "areaSqFt": 1140,
+      "surveyNumber": "369/2A2"
+    },
+    {
+      "plotNumber": 15,
+      "areaSqFt": 1140,
+      "surveyNumber": "369/2A2"
+    },
+    {
+      "plotNumber": 16,
+      "areaSqFt": 1507,
+      "surveyNumber": "369/2A2"
+    },
+    {
+      "plotNumber": 17,
+      "areaSqFt": 1507,
+      "surveyNumber": "369/2A2,2A3"
+    },
+    {
+      "plotNumber": 18,
+      "areaSqFt": 1140,
+      "surveyNumber": "369/2A2,2A3"
+    },
+    {
+      "plotNumber": 19,
+      "areaSqFt": 1140,
+      "surveyNumber": "369/2A2,2A3"
+    },
+    {
+      "plotNumber": 20,
+      "areaSqFt": 1140,
+      "surveyNumber": "369/2A2,2A3"
+    },
+    {
+      "plotNumber": 21,
+      "areaSqFt": 1140,
+      "surveyNumber": "369/2A2,2A3"
+    },
+    {
+      "plotNumber": 22,
+      "areaSqFt": 898,
+      "surveyNumber": "369/2A2,2A3"
+    },
+    {
+      "plotNumber": 23,
+      "areaSqFt": 1507,
+      "surveyNumber": "369/2A2,2A3"
+    },
+    {
+      "plotNumber": 24,
+      "areaSqFt": 1140,
+      "surveyNumber": "369/2A2,2A3"
+    },
+    {
+      "plotNumber": 25,
+      "areaSqFt": 1140,
+      "surveyNumber": "369/2A2,2A3"
+    },
+    {
+      "plotNumber": 26,
+      "areaSqFt": 1140,
+      "surveyNumber": "369/2A2,2A3"
+    },
+    {
+      "plotNumber": 27,
+      "areaSqFt": 1621,
+      "surveyNumber": "369/2A2,2A3"
+    },
+    {
+      "plotNumber": 28,
+      "areaSqFt": 1683,
+      "surveyNumber": "369/2A2"
+    },
+    {
+      "plotNumber": 29,
+      "areaSqFt": 1140,
+      "surveyNumber": "369/2A2"
+    },
+    {
+      "plotNumber": 30,
+      "areaSqFt": 1140,
+      "surveyNumber": "369/2A2"
+    },
+    {
+      "plotNumber": 31,
+      "areaSqFt": 1140,
+      "surveyNumber": "369/2A2"
+    },
+    {
+      "plotNumber": 32,
+      "areaSqFt": 1507,
+      "surveyNumber": "369/2A2"
+    }
+  ],
+  "contact": {
+    "name": "SMR HINI Properties",
+    "phone": "9840647221",
+    "email": ""
+  },
+  "features": [
+    "DTCP Approved",
+    "32 Residential Plots",
+    "24 Feet Road",
+    "30 Feet Road"
+  ],
+  "amenities": [
+    "Nearby schools",
+    "Nearby temple",
+    "Road access"
+  ],
+  "isFeatured": false
+},
+  {
+    "id": 1,
+    "propertyId": "GN-0001",
+    "name": "Sunny Family House",
+    "location": "Velachery, Chennai",
+    "type": "house",
+    "listingType": "buy",
+    "price": 9200000,
+    "priceUnit": "total",
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "area": 1850,
+    "areaUnit": "sq.ft",
+    "parking": 2,
+    "furnishing": "Semi-furnished",
+    "facing": "East",
+    "roadWidth": "24 ft",
+    "frontage": "N/A",
+    "image": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200",
+    "images": [
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200",
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200"
+    ],
+    "videoUrl": "",
+    "postedAt": "2026-11-06",
+    "description": "A welcoming family house with bright living spaces, a private garden and convenient access to daily essentials.",
+    "features": ["Clear property details", "Road access", "Ready for enquiry"],
+    "amenities": ["Nearby shops", "Public transport access"],
+    "isFeatured": true,
+    "contact": {
+      "name": "TAM Demo Team",
+      "phone": "+91 90000 00000",
+      "email": "hello@tam.example"
+    }
+  },
+  {
+    "id": 2,
+    "propertyId": "GN-0002",
+    "name": "Modern Courtyard Home",
+    "location": "Anna Nagar, Chennai",
+    "type": "house",
+    "listingType": "buy",
+    "price": 12500000,
+    "priceUnit": "total",
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "area": 2200,
+    "areaUnit": "sq.ft",
+    "parking": 2,
+    "furnishing": "Fully furnished",
+    "facing": "North",
+    "roadWidth": "24 ft",
+    "frontage": "N/A",
+    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200",
+    "images": [
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200",
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200"
+    ],
+    "videoUrl": "",
+    "postedAt": "2026-11-05",
+    "description": "A modern independent home with a central courtyard, spacious bedrooms and covered parking.",
+    "features": ["Clear property details", "Road access", "Ready for enquiry"],
+    "amenities": ["Nearby shops", "Public transport access"],
+    "isFeatured": false,
+    "contact": {
+      "name": "TAM Demo Team",
+      "phone": "+91 90000 00000",
+      "email": "hello@tam.example"
+    }
+  },
+  {
+    "id": 3,
+    "propertyId": "GN-0003",
+    "name": "Compact Starter House",
+    "location": "Tambaram, Chennai",
+    "type": "house",
+    "listingType": "sell",
+    "price": 5600000,
+    "priceUnit": "total",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "area": 1280,
+    "areaUnit": "sq.ft",
+    "parking": 1,
+    "furnishing": "Unfurnished",
+    "facing": "South",
+    "roadWidth": "24 ft",
+    "frontage": "N/A",
+    "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200",
+    "images": [
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200",
+      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200"
+    ],
+    "videoUrl": "",
+    "postedAt": "2026-11-04",
+    "description": "A practical starter home with a comfortable layout and room to personalise.",
+    "features": ["Clear property details", "Road access", "Ready for enquiry"],
+    "amenities": ["Nearby shops", "Public transport access"],
+    "isFeatured": false,
+    "contact": {
+      "name": "TAM Demo Team",
+      "phone": "+91 90000 00000",
+      "email": "hello@tam.example"
+    }
+  },
+  {
+    "id": 4,
+    "propertyId": "GN-0004",
+    "name": "Quiet Garden Residence",
+    "location": "Mogappair, Chennai",
+    "type": "house",
+    "listingType": "sell",
+    "price": 10800000,
+    "priceUnit": "total",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "area": 1950,
+    "areaUnit": "sq.ft",
+    "parking": 2,
+    "furnishing": "Semi-furnished",
+    "facing": "West",
+    "roadWidth": "24 ft",
+    "frontage": "N/A",
+    "image": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200",
+    "images": [
+      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200",
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200"
+    ],
+    "videoUrl": "",
+    "postedAt": "2026-11-03",
+    "description": "A peaceful residence with a landscaped garden and airy interiors.",
+    "features": ["Clear property details", "Road access", "Ready for enquiry"],
+    "amenities": ["Nearby shops", "Public transport access"],
+    "isFeatured": false,
+    "contact": {
+      "name": "TAM Demo Team",
+      "phone": "+91 90000 00000",
+      "email": "hello@tam.example"
+    }
+  },
+  {
+    "id": 5,
+    "propertyId": "GN-0005",
+    "name": "Green View Apartment",
+    "location": "Adyar, Chennai",
+    "type": "apartment",
+    "listingType": "buy",
+    "price": 7800000,
+    "priceUnit": "total",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "area": 1180,
+    "areaUnit": "sq.ft",
+    "parking": 1,
+    "furnishing": "Semi-furnished",
+    "facing": "East",
+    "roadWidth": "24 ft",
+    "frontage": "N/A",
+    "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200",
+    "images": [
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200",
+      "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1200"
+    ],
+    "videoUrl": "",
+    "postedAt": "2026-11-02",
+    "description": "A bright apartment with balcony views, lift access and a well-planned kitchen.",
+    "features": ["Clear property details", "Road access", "Ready for enquiry"],
+    "amenities": ["Nearby shops", "Public transport access"],
+    "isFeatured": true,
+    "contact": {
+      "name": "TAM Demo Team",
+      "phone": "+91 90000 00000",
+      "email": "hello@tam.example"
+    }
+  },
+  {
+    "id": 6,
+    "propertyId": "GN-0006",
+    "name": "Skyline Family Apartment",
+    "location": "OMR, Chennai",
+    "type": "apartment",
+    "listingType": "buy",
+    "price": 11200000,
+    "priceUnit": "total",
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "area": 1580,
+    "areaUnit": "sq.ft",
+    "parking": 2,
+    "furnishing": "Fully furnished",
+    "facing": "North",
+    "roadWidth": "24 ft",
+    "frontage": "N/A",
+    "image": "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1200",
+    "images": [
+      "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1200",
+      "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=1200"
+    ],
+    "videoUrl": "",
+    "postedAt": "2026-11-07",
+    "description": "A contemporary apartment in a connected neighbourhood with shared amenities.",
+    "features": ["Clear property details", "Road access", "Ready for enquiry"],
+    "amenities": ["Nearby shops", "Public transport access"],
+    "isFeatured": false,
+    "contact": {
+      "name": "TAM Demo Team",
+      "phone": "+91 90000 00000",
+      "email": "hello@tam.example"
+    }
+  },
+  {
+    "id": 7,
+    "propertyId": "GN-0007",
+    "name": "City Centre Flat",
+    "location": "Porur, Chennai",
+    "type": "apartment",
+    "listingType": "sell",
+    "price": 6200000,
+    "priceUnit": "total",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "area": 1050,
+    "areaUnit": "sq.ft",
+    "parking": 1,
+    "furnishing": "Unfurnished",
+    "facing": "South",
+    "roadWidth": "24 ft",
+    "frontage": "N/A",
+    "image": "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=1200",
+    "images": [
+      "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=1200",
+      "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1200"
+    ],
+    "videoUrl": "",
+    "postedAt": "2026-11-06",
+    "description": "A compact city apartment with natural light and easy access to transport.",
+    "features": ["Clear property details", "Road access", "Ready for enquiry"],
+    "amenities": ["Nearby shops", "Public transport access"],
+    "isFeatured": false,
+    "contact": {
+      "name": "TAM Demo Team",
+      "phone": "+91 90000 00000",
+      "email": "hello@tam.example"
+    }
+  },
+  {
+    "id": 8,
+    "propertyId": "GN-0008",
+    "name": "Premium Corner Apartment",
+    "location": "Sholinganallur, Chennai",
+    "type": "apartment",
+    "listingType": "sell",
+    "price": 9800000,
+    "priceUnit": "total",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "area": 1420,
+    "areaUnit": "sq.ft",
+    "parking": 1,
+    "furnishing": "Semi-furnished",
+    "facing": "West",
+    "roadWidth": "24 ft",
+    "frontage": "N/A",
+    "image": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1200",
+    "images": [
+      "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1200",
+      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200"
+    ],
+    "videoUrl": "",
+    "postedAt": "2026-11-05",
+    "description": "A corner apartment with cross ventilation, balcony space and modern fittings.",
+    "features": ["Clear property details", "Road access", "Ready for enquiry"],
+    "amenities": ["Nearby shops", "Public transport access"],
+    "isFeatured": false,
+    "contact": {
+      "name": "TAM Demo Team",
+      "phone": "+91 90000 00000",
+      "email": "hello@tam.example"
+    }
+  },
+  {
+    "id": 9,
+    "propertyId": "GN-0009",
+    "name": "Palm Grove Farm House",
+    "location": "Mahabalipuram, Chennai",
+    "type": "Farm House",
+    "listingType": "buy",
+    "price": 16500000,
+    "priceUnit": "total",
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "area": 4300,
+    "areaUnit": "sq.ft",
+    "parking": 4,
+    "furnishing": "Semi-furnished",
+    "facing": "East",
+    "roadWidth": "24 ft",
+    "frontage": "N/A",
+    "image": "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200",
+    "images": [
+      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200",
+      "https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=1200"
+    ],
+    "videoUrl": "",
+    "postedAt": "2026-11-04",
+    "description": "A relaxing farm house with mature trees, generous outdoor space and a quiet setting.",
+    "features": ["Clear property details", "Road access", "Ready for enquiry"],
+    "amenities": ["Nearby shops", "Public transport access"],
+    "isFeatured": true,
+    "contact": {
+      "name": "TAM Demo Team",
+      "phone": "+91 90000 00000",
+      "email": "hello@tam.example"
+    }
+  },
+  {
+    "id": 10,
+    "propertyId": "GN-0010",
+    "name": "Countryside Retreat",
+    "location": "Poonamallee, Chennai",
+    "type": "Farm House",
+    "listingType": "buy",
+    "price": 13800000,
+    "priceUnit": "total",
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "area": 3900,
+    "areaUnit": "sq.ft",
+    "parking": 3,
+    "furnishing": "Fully furnished",
+    "facing": "North",
+    "roadWidth": "24 ft",
+    "frontage": "N/A",
+    "image": "https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=1200",
+    "images": [
+      "https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=1200",
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200"
+    ],
+    "videoUrl": "",
+    "postedAt": "2026-11-03",
+    "description": "A countryside retreat with a landscaped garden and open-air family spaces.",
+    "features": ["Clear property details", "Road access", "Ready for enquiry"],
+    "amenities": ["Nearby shops", "Public transport access"],
+    "isFeatured": false,
+    "contact": {
+      "name": "TAM Demo Team",
+      "phone": "+91 90000 00000",
+      "email": "hello@tam.example"
+    }
+  },
+  {
+    "id": 11,
+    "propertyId": "GN-0011",
+    "name": "Green Acres Farm Home",
+    "location": "Kelambakkam, Chennai",
+    "type": "Farm House",
+    "listingType": "sell",
+    "price": 14900000,
+    "priceUnit": "total",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "area": 4100,
+    "areaUnit": "sq.ft",
+    "parking": 3,
+    "furnishing": "Unfurnished",
+    "facing": "South",
+    "roadWidth": "24 ft",
+    "frontage": "N/A",
+    "image": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200",
+    "images": [
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200",
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200"
+    ],
+    "videoUrl": "",
+    "postedAt": "2026-11-02",
+    "description": "A spacious farm property with room for gardening and outdoor activities.",
+    "features": ["Clear property details", "Road access", "Ready for enquiry"],
+    "amenities": ["Nearby shops", "Public transport access"],
+    "isFeatured": false,
+    "contact": {
+      "name": "TAM Demo Team",
+      "phone": "+91 90000 00000",
+      "email": "hello@tam.example"
+    }
+  },
+  {
+    "id": 12,
+    "propertyId": "GN-0012",
+    "name": "Orchard View Farm House",
+    "location": "ECR, Chennai",
+    "type": "Farm House",
+    "listingType": "sell",
+    "price": 22500000,
+    "priceUnit": "total",
+    "bedrooms": 4,
+    "bathrooms": 4,
+    "area": 5200,
+    "areaUnit": "sq.ft",
+    "parking": 4,
+    "furnishing": "Fully furnished",
+    "facing": "West",
+    "roadWidth": "24 ft",
+    "frontage": "N/A",
+    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200",
+    "images": [
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200",
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200"
+    ],
+    "videoUrl": "",
+    "postedAt": "2026-11-07",
+    "description": "A premium farm house with an orchard-style garden and a generous entertaining area.",
+    "features": ["Clear property details", "Road access", "Ready for enquiry"],
+    "amenities": ["Nearby shops", "Public transport access"],
+    "isFeatured": false,
+    "contact": {
+      "name": "TAM Demo Team",
+      "phone": "+91 90000 00000",
+      "email": "hello@tam.example"
+    }
+  },
+  {
+    "id": 13,
+    "propertyId": "GN-0013",
+    "name": "OMR Residential Plot",
+    "location": "Semmancheri, Chennai",
+    "type": "land",
+    "listingType": "buy",
+    "price": 5400000,
+    "priceUnit": "total",
+    "bedrooms": 0,
+    "bathrooms": 0,
+    "area": 1200,
+    "areaUnit": "sq.ft",
+    "parking": 0,
+    "furnishing": "N/A",
+    "facing": "North",
+    "roadWidth": "30 ft",
+    "frontage": "40 ft",
+    "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200",
+    "images": [
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200",
+      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200"
+    ],
+    "videoUrl": "",
+    "postedAt": "2026-11-06",
+    "description": "A residential plot on a wide approach road, suitable for a custom home.",
+    "features": ["Clear property details", "Road access", "Ready for enquiry"],
+    "amenities": ["Nearby shops", "Public transport access"],
+    "isFeatured": true,
+    "contact": {
+      "name": "TAM Demo Team",
+      "phone": "+91 90000 00000",
+      "email": "hello@tam.example"
+    }
+  },
+  {
+    "id": 14,
+    "propertyId": "GN-0014",
+    "name": "Corner Plot Near Main Road",
+    "location": "Perungalathur, Chennai",
+    "type": "land",
+    "listingType": "buy",
+    "price": 6800000,
+    "priceUnit": "total",
+    "bedrooms": 0,
+    "bathrooms": 0,
+    "area": 1500,
+    "areaUnit": "sq.ft",
+    "parking": 0,
+    "furnishing": "N/A",
+    "facing": "East",
+    "roadWidth": "30 ft",
+    "frontage": "40 ft",
+    "image": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200",
+    "images": [
+      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200",
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200"
+    ],
+    "videoUrl": "",
+    "postedAt": "2026-11-05",
+    "description": "A well-positioned corner plot with clear access and a regular boundary.",
+    "features": ["Clear property details", "Road access", "Ready for enquiry"],
+    "amenities": ["Nearby shops", "Public transport access"],
+    "isFeatured": false,
+    "contact": {
+      "name": "TAM Demo Team",
+      "phone": "+91 90000 00000",
+      "email": "hello@tam.example"
+    }
+  },
+  {
+    "id": 15,
+    "propertyId": "GN-0015",
+    "name": "Approved Housing Plot",
+    "location": "Guduvanchery, Chennai",
+    "type": "land",
+    "listingType": "sell",
+    "price": 3900000,
+    "priceUnit": "total",
+    "bedrooms": 0,
+    "bathrooms": 0,
+    "area": 1000,
+    "areaUnit": "sq.ft",
+    "parking": 0,
+    "furnishing": "N/A",
+    "facing": "South",
+    "roadWidth": "30 ft",
+    "frontage": "40 ft",
+    "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200",
+    "images": [
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200",
+      "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1200"
+    ],
+    "videoUrl": "",
+    "postedAt": "2026-11-04",
+    "description": "An approved residential plot in a developing neighbourhood.",
+    "features": ["Clear property details", "Road access", "Ready for enquiry"],
+    "amenities": ["Nearby shops", "Public transport access"],
+    "isFeatured": false,
+    "contact": {
+      "name": "TAM Demo Team",
+      "phone": "+91 90000 00000",
+      "email": "hello@tam.example"
+    }
+  },
+  {
+    "id": 16,
+    "propertyId": "GN-0016",
+    "name": "Large Residential Land",
+    "location": "Thiruporur, Chennai",
+    "type": "land",
+    "listingType": "sell",
+    "price": 9200000,
+    "priceUnit": "total",
+    "bedrooms": 0,
+    "bathrooms": 0,
+    "area": 2400,
+    "areaUnit": "sq.ft",
+    "parking": 0,
+    "furnishing": "N/A",
+    "facing": "West",
+    "roadWidth": "30 ft",
+    "frontage": "40 ft",
+    "image": "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1200",
+    "images": [
+      "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1200",
+      "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=1200"
+    ],
+    "videoUrl": "",
+    "postedAt": "2026-11-03",
+    "description": "A larger land parcel with road access and space for a future residential project.",
+    "features": ["Clear property details", "Road access", "Ready for enquiry"],
+    "amenities": ["Nearby shops", "Public transport access"],
+    "isFeatured": false,
+    "contact": {
+      "name": "TAM Demo Team",
+      "phone": "+91 90000 00000",
+      "email": "hello@tam.example"
+    }
+  },
+  {
+    "id": 17,
+    "propertyId": "GN-0017",
+    "name": "Contemporary Pool Villa",
+    "location": "Injambakkam, Chennai",
+    "type": "villa",
+    "listingType": "buy",
+    "price": 24500000,
+    "priceUnit": "total",
+    "bedrooms": 4,
+    "bathrooms": 4,
+    "area": 3000,
+    "areaUnit": "sq.ft",
+    "parking": 2,
+    "furnishing": "Fully furnished",
+    "facing": "East",
+    "roadWidth": "24 ft",
+    "frontage": "N/A",
+    "image": "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=1200",
+    "images": [
+      "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=1200",
+      "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1200"
+    ],
+    "videoUrl": "",
+    "postedAt": "2026-11-02",
+    "description": "A premium villa with a private pool, open living spaces and landscaped outdoor areas.",
+    "features": ["Clear property details", "Road access", "Ready for enquiry"],
+    "amenities": ["Nearby shops", "Public transport access"],
+    "isFeatured": true,
+    "contact": {
+      "name": "TAM Demo Team",
+      "phone": "+91 90000 00000",
+      "email": "hello@tam.example"
+    }
+  },
+  {
+    "id": 18,
+    "propertyId": "GN-0018",
+    "name": "Elegant Garden Villa",
+    "location": "Kovalam, Chennai",
+    "type": "villa",
+    "listingType": "buy",
+    "price": 21800000,
+    "priceUnit": "total",
+    "bedrooms": 5,
+    "bathrooms": 4,
+    "area": 3250,
+    "areaUnit": "sq.ft",
+    "parking": 3,
+    "furnishing": "Semi-furnished",
+    "facing": "North",
+    "roadWidth": "24 ft",
+    "frontage": "N/A",
+    "image": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1200",
+    "images": [
+      "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1200",
+      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200"
+    ],
+    "videoUrl": "",
+    "postedAt": "2026-11-07",
+    "description": "An elegant villa with a garden, spacious bedrooms and a modern kitchen.",
+    "features": ["Clear property details", "Road access", "Ready for enquiry"],
+    "amenities": ["Nearby shops", "Public transport access"],
+    "isFeatured": false,
+    "contact": {
+      "name": "TAM Demo Team",
+      "phone": "+91 90000 00000",
+      "email": "hello@tam.example"
+    }
+  },
+  {
+    "id": 19,
+    "propertyId": "GN-0019",
+    "name": "Minimalist Luxury Villa",
+    "location": "ECR, Chennai",
+    "type": "villa",
+    "listingType": "sell",
+    "price": 28500000,
+    "priceUnit": "total",
+    "bedrooms": 4,
+    "bathrooms": 4,
+    "area": 3400,
+    "areaUnit": "sq.ft",
+    "parking": 3,
+    "furnishing": "Fully furnished",
+    "facing": "South",
+    "roadWidth": "24 ft",
+    "frontage": "N/A",
+    "image": "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200",
+    "images": [
+      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200",
+      "https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=1200"
+    ],
+    "videoUrl": "",
+    "postedAt": "2026-11-06",
+    "description": "A modern luxury villa with refined interiors and generous family spaces.",
+    "features": ["Clear property details", "Road access", "Ready for enquiry"],
+    "amenities": ["Nearby shops", "Public transport access"],
+    "isFeatured": false,
+    "contact": {
+      "name": "TAM Demo Team",
+      "phone": "+91 90000 00000",
+      "email": "hello@tam.example"
+    }
+  },
+  {
+    "id": 20,
+    "propertyId": "GN-0020",
+    "name": "Family Courtyard Villa",
+    "location": "OMR, Chennai",
+    "type": "villa",
+    "listingType": "sell",
+    "price": 19800000,
+    "priceUnit": "total",
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "area": 2750,
+    "areaUnit": "sq.ft",
+    "parking": 2,
+    "furnishing": "Semi-furnished",
+    "facing": "West",
+    "roadWidth": "24 ft",
+    "frontage": "N/A",
+    "image": "https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=1200",
+    "images": [
+      "https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=1200",
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200"
+    ],
+    "videoUrl": "",
+    "postedAt": "2026-11-05",
+    "description": "A family-focused villa with a private courtyard and comfortable indoor-outdoor flow.",
+    "features": ["Clear property details", "Road access", "Ready for enquiry"],
+    "amenities": ["Nearby shops", "Public transport access"],
+    "isFeatured": false,
+    "contact": {
+      "name": "TAM Demo Team",
+      "phone": "+91 90000 00000",
+      "email": "hello@tam.example"
+    }
+  }
+]

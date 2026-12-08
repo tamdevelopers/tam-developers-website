@@ -1,0 +1,116 @@
+/* About page blocks: same look for every block the admin adds */
+
+.about-blocks-full {
+  width: 100%;
+  padding: 16px 4vw 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background: #fffdf5;
+}
+
+.about-block-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+  background: #fffaf0;
+  border: 1px solid #f3e7b5;
+  /* border-left: 4px solid #ffc300; */
+  border-radius: 14px;
+  padding: 36px 44px;
+  box-shadow: none;
+  position: relative;
+}
+
+.about-block-row.has-image {
+  grid-template-columns: 1fr 1fr;
+}
+
+.about-block-media img {
+  width: 100%;
+  min-height: 300px;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.about-block-heading {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #2a2100;
+  margin: 0 0 10px;
+  line-height: 1.3;
+}
+
+.about-block-heading > div,
+.about-block-heading > h1,
+.about-block-heading > h2,
+.about-block-heading > h3 {
+  margin: 0;
+}
+
+.about-block-intro {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #4a3d12;
+  margin: 0 0 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #efe0a0;
+  line-height: 1.6;
+}
+
+.about-block-body {
+  color: #5f5535;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.about-block-body p {
+  margin: 0 0 12px;
+}
+
+.about-block-body p:last-child {
+  margin-bottom: 0;
+}
+
+.about-block-body h2,
+.about-block-body h3 {
+  font-weight: 700;
+  color: #2a2100;
+  margin: 16px 0 8px;
+}
+
+.about-block-body ul,
+.about-block-body ol {
+  padding-left: 1.4rem;
+  margin: 0 0 12px;
+}
+
+.about-block-body blockquote {
+  border-left: 3px solid #ffc300;
+  padding-left: 14px;
+  font-style: italic;
+  color: #6b5f3d;
+  margin: 14px 0;
+}
+
+@media (max-width: 767.98px) {
+  .about-blocks-full {
+    padding: 12px 16px 36px;
+  }
+  .about-block-row {
+    padding: 24px 22px;
+    gap: 20px;
+  }
+  .about-block-row.has-image {
+    grid-template-columns: 1fr;
+  }
+  .about-block-media img {
+    min-height: 220px;
+  }
+  .about-block-heading {
+    font-size: 1.4rem;
+  }
+}

@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Build output and test results
+dist/
+test-results/
+playwright-report/
+blob-report/
+
+# Uploaded media (kept on the host, not in Git)
+backend/uploads/
+
+# Logs and editor files
+*.log
+.vscode/

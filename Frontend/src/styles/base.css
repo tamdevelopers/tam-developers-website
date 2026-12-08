@@ -1,0 +1,186 @@
+/* GLOBAL RESET, THEME VARIABLES AND ELEMENT DEFAULTS */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box
+}
+
+:root {
+  --white: #fffef9;
+  --background: #fffdf2;
+  --yellow-light: #fff3bf;
+  --yellow-soft: #ffe28a;
+  --yellow-deep: #c28a00;
+  --yellow: #ffd84d;
+  --dark: #33280d;
+  --text: #332b16;
+  --grey: #817653;
+  --border: #f0e4b8
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--white);
+  color: var(--text);
+  line-height: 1.6
+}
+
+a {
+  text-decoration: none;
+  color: inherit
+}
+
+button {
+  font: inherit
+}
+
+input {
+  font: inherit
+}
+
+select {
+  font: inherit
+}
+
+textarea {
+  font: inherit
+}
+
+button {
+  cursor: pointer
+}
+
+img {
+  max-width: 100%;
+  display: block
+}
+
+.section {
+  padding: 80px 7%
+}
+
+.eyebrow {
+  color: var(--yellow-deep);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px
+}
+
+h1 {
+  line-height: 1.2
+}
+
+h2 {
+  line-height: 1.2
+}
+
+h3 {
+  line-height: 1.2
+}
+
+p {
+  color: var(--grey)
+}
+
+.properties-section {
+  padding-top: 50px
+}
+
+@media (max-width: 600px) {
+    .section {
+    padding: 55px 6%
+    }
+}
+
+html {
+  scroll-behavior: smooth
+}
+
+body {
+  overflow-x: hidden
+}
+
+button {
+  -webkit-tap-highlight-color: transparent
+}
+
+a {
+  -webkit-tap-highlight-color: transparent
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *::before {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important
+    }
+}
+
+:root {
+  --white: #fffef9;
+  --background: #fffdf2;
+  --yellow-light: #fff3bf;
+  --yellow-soft: #ffe28a;
+  --yellow-deep: #c28a00;
+  --dark: #33280d;
+  --text: #332b16;
+  --grey: #817653;
+  --border: #f0e4b8;
+  --yellow: #ffd84d
+}
+
+body {
+  background: #fffdf4;
+  color: var(--text)
+}
+
+.eyebrow {
+  color: #a87900 !important
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *::before {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important
+    }
+}

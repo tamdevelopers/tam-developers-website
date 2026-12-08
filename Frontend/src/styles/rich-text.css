@@ -1,0 +1,46 @@
+.rich-editor .ProseMirror {
+  min-height: 180px;
+  outline: none;
+  line-height: 1.7;
+}
+
+.rich-editor .ProseMirror p {
+  margin-bottom: 0.75rem;
+}
+
+.rich-editor .ProseMirror h2,
+.rich-editor .ProseMirror h3 {
+  font-weight: 700;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.rich-editor .ProseMirror ul,
+.rich-editor .ProseMirror ol {
+  padding-left: 1.5rem;
+}
+
+.rich-editor .ProseMirror blockquote {
+  border-left: 4px solid #ffc300;
+  padding-left: 12px;
+  font-style: italic;
+  color: #555;
+}
+
+/* Inline colours from the editor must win over site heading colours */
+h1[style*="color"],
+h2[style*="color"],
+h3[style*="color"],
+p[style*="color"],
+span[style*="color"] {
+  color: inherit;
+}
+h1[style*="color"] *,
+h2[style*="color"] *,
+h3[style*="color"] *,
+p[style*="color"] * {
+  color: inherit;
+}
+/* Editor colours must win over the site's heading colours */
+[style*="color:"] {
+  color: var(--editor-color, inherit);
+}

@@ -1,0 +1,135 @@
+/* BUTTONS AND TEXT LINKS */
+
+.primary-button {
+  display: inline-block;
+  border: none;
+  border-radius: 7px;
+  padding: 14px 24px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.3s
+}
+
+.secondary-button {
+  display: inline-block;
+  border: none;
+  border-radius: 7px;
+  padding: 14px 24px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.3s
+}
+
+.primary-button {
+  background: var(--yellow-deep);
+  color: var(--white)
+}
+
+.primary-button:hover {
+  background: var(--dark);
+  transform: translateY(-2px)
+}
+
+.secondary-button {
+  background: var(--yellow-light);
+  color: var(--dark)
+}
+
+.secondary-button:hover {
+  background: var(--yellow-soft)
+}
+
+.text-link {
+  color: var(--yellow-deep);
+  font-size: 14px;
+  font-weight: 600
+}
+
+.details-section > .text-link {
+  display: inline-block;
+  margin-bottom: 30px
+}
+
+.details-box .primary-button {
+  width: 100%;
+  text-align: center;
+  margin-top: 15px
+}
+
+.about-page .primary-button {
+  margin-top: 10px
+}
+
+.btn.primary-button {
+  border-radius: 7px
+}
+
+.btn.secondary-button {
+  border-radius: 7px
+}
+
+.btn.primary-button {
+  background: var(--yellow-deep);
+  border-color: var(--yellow-deep);
+  color: #fff
+}
+
+.btn.primary-button:hover {
+  background: var(--dark);
+  border-color: var(--dark);
+  color: #fff
+}
+
+.btn.primary-button:focus {
+  background: var(--dark);
+  border-color: var(--dark);
+  color: #fff
+}
+
+.btn.secondary-button {
+  background: var(--yellow-light);
+  border-color: var(--yellow-light);
+  color: var(--dark)
+}
+
+.btn.secondary-button:hover {
+  background: var(--yellow-soft);
+  border-color: var(--yellow-soft);
+  color: var(--dark)
+}
+
+.btn.secondary-button:focus {
+  background: var(--yellow-soft);
+  border-color: var(--yellow-soft);
+  color: var(--dark)
+}
+
+.primary-button {
+  background: #ffd84d !important;
+  color: #342700 !important;
+  border: 1px solid #edbd20 !important;
+  font-weight: 900 !important;
+  box-shadow: 0 8px 18px rgba(207, 157, 0, 0.16);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease
+}
+
+.primary-button:hover {
+  background: #ffcf26 !important;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(207, 157, 0, 0.22)
+}
+
+.text-link {
+  color: #9a7000;
+  font-weight: 800
+}
+
+.secondary-button {
+  background: #fff0b4 !important;
+  color: #604900 !important;
+  border: 1px solid #e8d17d !important;
+  font-weight: 800
+}

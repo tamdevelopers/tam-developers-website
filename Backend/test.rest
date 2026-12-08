@@ -1,0 +1,53 @@
+### Get all properties
+GET http://localhost:5000/api/properties
+
+
+### Submit a property enquiry
+POST http://localhost:5000/api/enquiries
+Content-Type: application/json
+
+{
+  "propertyId": 101,
+  "name": "Test Customer",
+  "phone": "9876543210",
+  "email": "test@example.com",
+  "address": "Chennai, Tamil Nadu",
+  "message": "I am interested in this property."
+}
+
+
+### Get all enquiries (Admin)
+GET http://localhost:5000/api/enquiries/admin
+
+
+### Update enquiry status
+PATCH http://localhost:5000/api/enquiries/admin/2/status
+Content-Type: application/json
+
+{
+  "status": "contacted"
+}
+
+### Get all properties for Admin
+GET http://localhost:5000/api/admin/properties
+
+### Get one property for Admin
+GET http://localhost:5000/api/admin/properties/13
+
+### Update temporary test property 102
+PUT http://localhost:5000/api/admin/properties/102
+Content-Type: application/json
+
+{
+  "title": "Temporary Edit Test Property Updated",
+  "price": 150000,
+  "location": "Test Location, Chennai",
+  "propertyType": "land",
+  "listingType": "buy",
+  "bedrooms": null,
+  "bathrooms": null,
+  "description": "Testing the admin property update API."
+}
+
+### Verify updated test property 102
+GET http://localhost:5000/api/admin/properties/102

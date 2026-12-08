@@ -1,0 +1,30 @@
+{
+  "name": "tam-real-estate-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Express + MySQL API for the TAM Real Estate website",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test tests/mapping.test.js"
+  },
+  "engines": {
+    "node": ">=18.11"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
+    "mysql2": "^3.11.3",
+    "nodemailer": "^10.6.0",
+    "sanitize-html": "^2.18.2"
+  },
+  "devDependencies": {
+    "dotenv-cli": "^11.1.0"
+  }
+}

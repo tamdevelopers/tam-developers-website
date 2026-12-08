@@ -1,0 +1,226 @@
+/* ---------- Yellow and black admin theme (scoped to .admin-theme) ---------- */
+.admin-theme {
+  --admin-yellow: #ffc300;
+  --admin-yellow-dark: #e0a800;
+  --admin-black: #111111;
+  --admin-dark-2: #1f1f1f;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Buttons */
+.admin-theme .btn-primary {
+  background-color: var(--admin-yellow);
+  border-color: var(--admin-yellow);
+  color: var(--admin-black);
+  font-weight: 600;
+}
+.admin-theme .btn-primary:hover,
+.admin-theme .btn-primary:focus {
+  background-color: var(--admin-yellow-dark);
+  border-color: var(--admin-yellow-dark);
+  color: var(--admin-black);
+}
+.admin-theme .btn-outline-primary {
+  color: var(--admin-black);
+  border-color: var(--admin-yellow);
+}
+.admin-theme .btn-outline-primary:hover {
+  background-color: var(--admin-yellow);
+  border-color: var(--admin-yellow);
+  color: var(--admin-black);
+}
+.admin-theme .form-check-input:checked {
+  background-color: var(--admin-yellow);
+  border-color: var(--admin-yellow);
+}
+.admin-theme .form-control:focus,
+.admin-theme .form-select:focus {
+  border-color: var(--admin-yellow);
+  box-shadow: 0 0 0 0.2rem rgba(255, 195, 0, 0.25);
+}
+
+/* ---------- Sidebar: desktop ---------- */
+.admin-theme .admin-sidebar {
+  width: 260px;
+  min-width: 260px;
+  max-width: 260px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  background: var(--admin-black);
+  border-right: 4px solid var(--admin-yellow);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.admin-theme .admin-brand {
+  color: var(--admin-yellow);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.admin-theme .admin-sidebar .nav-link {
+  color: #e9e9e9;
+  border-radius: 6px;
+  padding: 0.6rem 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  white-space: nowrap;
+}
+.admin-theme .admin-sidebar .nav-link:hover {
+  background: var(--admin-dark-2);
+  color: var(--admin-yellow);
+}
+.admin-theme .admin-sidebar .nav-link.active {
+  background: var(--admin-yellow);
+  color: var(--admin-black);
+  font-weight: 600;
+}
+
+.admin-theme .admin-navbar {
+  border-bottom: 3px solid var(--admin-yellow);
+}
+
+.admin-theme .admin-backdrop {
+  display: none;
+}
+
+/* ---------- Tablet and smaller: sidebar becomes a slide-in drawer ---------- */
+@media (max-width: 991.98px) {
+  .admin-theme .admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    height: 100vh;
+    z-index: 1050;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    box-shadow: 4px 0 16px rgba(0, 0, 0, 0.3);
+  }
+  .admin-theme .admin-sidebar.is-open {
+    transform: translateX(0);
+  }
+  .admin-theme .admin-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1040;
+  }
+  .admin-theme .admin-main {
+    padding: 1rem !important;
+  }
+}
+
+/* ---------- Phones: property table becomes stacked cards ---------- */
+@media (max-width: 767.98px) {
+  .admin-theme .admin-table-cards thead {
+    display: none;
+  }
+  .admin-theme .admin-table-cards tbody tr {
+    display: block;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    background: #fff;
+  }
+  .admin-theme .admin-table-cards td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border: 0;
+    padding: 6px 0;
+    text-align: right;
+  }
+  .admin-theme .admin-table-cards td::before {
+    font-weight: 600;
+    color: #6c757d;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .admin-theme .admin-table-cards td:nth-child(1)::before { content: "Pin / #"; }
+  .admin-theme .admin-table-cards td:nth-child(2)::before { content: "Position"; }
+  .admin-theme .admin-table-cards td:nth-child(3)::before { content: "Photo"; }
+  .admin-theme .admin-table-cards td:nth-child(4)::before { content: "Property"; }
+  .admin-theme .admin-table-cards td:nth-child(5)::before { content: "Location"; }
+  .admin-theme .admin-table-cards td:nth-child(6)::before { content: "Price"; }
+  .admin-theme .admin-table-cards td:nth-child(7)::before { content: "Type"; }
+  .admin-theme .admin-table-cards td:nth-child(8)::before { content: "Status"; }
+  .admin-theme .admin-table-cards td:nth-child(9)::before { content: "Actions"; }
+}
+/* ===== Mobile: tables become stacked cards ===== */
+@media (max-width: 767.98px) {
+  .admin-theme .admin-table-cards {
+    display: block;
+    width: 100%;
+    border: 0;
+  }
+
+  .admin-theme .admin-table-cards thead {
+    display: none;
+  }
+
+  .admin-theme .admin-table-cards tbody,
+  .admin-theme .admin-table-cards tr,
+  .admin-theme .admin-table-cards td {
+    display: block;
+    width: 100%;
+  }
+
+  .admin-theme .admin-table-cards tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .admin-theme .admin-table-cards tr {
+    background: #fff;
+    border: 1px solid #ececec;
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+
+  .admin-theme .admin-table-cards td {
+    border: 0;
+    padding: 6px 0;
+    word-break: break-word;
+  }
+
+  /* Show the column name before each value */
+  .admin-theme .admin-table-cards td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #8a7a3a;
+    margin-bottom: 2px;
+  }
+
+  /* Action buttons: full-width row at the bottom of the card */
+  .admin-theme .admin-table-cards td.card-actions {
+    padding-top: 10px;
+    margin-top: 6px;
+    border-top: 1px solid #f1f1f1;
+  }
+
+  .admin-theme .admin-table-cards td.card-actions > * {
+    margin: 4px 6px 4px 0;
+  }
+
+  .admin-theme .admin-table-cards img {
+    width: 100% !important;
+    height: 140px !important;
+  }
+}
