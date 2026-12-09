@@ -1,198 +1,254 @@
--- ============================================================
--- TAM Real Estate - MySQL 8 schema
--- Run once:  mysql -u root -p < schema.sql
--- ============================================================
-
+-- TAM Developers (real estate): complete database schema (latest version, 15 tables)
 CREATE DATABASE IF NOT EXISTS tam_real_estate
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
-
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 USE tam_real_estate;
 
--- ------------------------------------------------------------
--- 1. Admin users (login for /admin)
--- ------------------------------------------------------------
+-- ============================================================
+-- ACCESS (3 tables)
+-- ============================================================
+
 CREATE TABLE admins (
-  id             INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  name           VARCHAR(100)  NOT NULL,
-  email          VARCHAR(150)  NOT NULL UNIQUE,
-  password_hash  VARCHAR(255)  NOT NULL,            -- bcrypt hash, never plain text
-  role           ENUM('super_admin', 'admin') NOT NULL DEFAULT 'admin',
-  is_active      TINYINT(1)    NOT NULL DEFAULT 1,
-  last_login_at  DATETIME      NULL,
-  created_at     TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at     TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL,
+  password_hash VARCHAR(255) DEFAULT NULL,
+  role ENUM('super_admin','admin') NOT NULL DEFAULT 'admin',
+  permissions JSON DEFAULT NULL,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  last_login_at DATETIME DEFAULT NULL,
+  password_changed_at DATETIME DEFAULT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY email (email)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- ------------------------------------------------------------
--- 2. Properties (main table - one row per listing)
---    Admin-created rows go in as 'approved'.
---    Sell-page submissions go in as 'pending' until approved.
--- ------------------------------------------------------------
-CREATE TABLE properties (
-  id                INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  property_code     VARCHAR(20)   NOT NULL UNIQUE,          -- public code, e.g. SMR-0001
-  name              VARCHAR(200)  NOT NULL,
-  description       TEXT          NULL,
+CREATE TABLE admin_tokens (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  admin_id INT UNSIGNED NOT NULL,
+  purpose ENUM('invite','reset') NOT NULL,
+  token_hash CHAR(64) NOT NULL,
+  expires_at DATETIME NOT NULL,
+  used_at DATETIME DEFAULT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY token_hash (token_hash),
+  KEY idx_admin_tokens_admin (admin_id),
+  CONSTRAINT fk_admin_tokens_admin FOREIGN KEY (admin_id)
+    REFERENCES admins (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-  listing_type      ENUM('buy', 'sell') NOT NULL,           -- matches frontend filter values
-  property_type     ENUM('House', 'Apartment', 'Villa', 'Farm House', 'Land', 'Plot') NOT NULL,
-
-  location          VARCHAR(255)  NOT NULL,
-  price             DECIMAL(14,2) NOT NULL,
-  price_unit        ENUM('total', 'per_sqft') NOT NULL DEFAULT 'total',
-  area              DECIMAL(12,2) NULL,
-  area_unit         VARCHAR(20)   NOT NULL DEFAULT 'sq.ft',
-
-  bedrooms          TINYINT UNSIGNED NULL,
-  bathrooms         TINYINT UNSIGNED NULL,
-  parking           TINYINT UNSIGNED NULL,
-  furnishing        ENUM('Unfurnished', 'Semi-furnished', 'Fully furnished', 'N/A') NULL,
-  facing            ENUM('North', 'South', 'East', 'West') NULL,
-  frontage          VARCHAR(30)   NULL,                     -- e.g. "30 ft"
-  road_width        VARCHAR(30)   NULL,                     -- e.g. "24 ft"
-
-  developer_name    VARCHAR(150)  NULL,
-  total_plots       INT UNSIGNED  NULL,
-  approval_status   VARCHAR(100)  NULL,                     -- e.g. "DTCP Approved"
-  approval_number   VARCHAR(100)  NULL,
-
-  video_url         VARCHAR(500)  NULL,
-  is_featured       TINYINT(1)    NOT NULL DEFAULT 0,
-
-  contact_name      VARCHAR(150)  NULL,                     -- seller or listing contact
-  contact_phone     VARCHAR(20)   NULL,
-  contact_email     VARCHAR(150)  NULL,
-
-  status            ENUM('pending', 'approved', 'rejected') NOT NULL DEFAULT 'approved',
-  source            ENUM('admin', 'seller') NOT NULL DEFAULT 'admin',
-  posted_at         DATE          NULL,
-
-  created_by        INT UNSIGNED  NULL,
-  approved_by       INT UNSIGNED  NULL,
-  approved_at       DATETIME      NULL,
-
-  created_at        TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at        TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  deleted_at        DATETIME      NULL,                     -- soft delete: NULL = active
-
-  CONSTRAINT fk_properties_created_by  FOREIGN KEY (created_by)  REFERENCES admins(id) ON DELETE SET NULL,
-  CONSTRAINT fk_properties_approved_by FOREIGN KEY (approved_by) REFERENCES admins(id) ON DELETE SET NULL,
-
-  INDEX idx_props_public (status, deleted_at, listing_type, property_type),
-  INDEX idx_props_location (location),
-  INDEX idx_props_price (price)
-) ENGINE=InnoDB;
-
--- ------------------------------------------------------------
--- 3. Images (many per property; one is primary)
--- ------------------------------------------------------------
-CREATE TABLE property_images (
-  id           INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  property_id  INT UNSIGNED NOT NULL,
-  image_path   VARCHAR(500) NOT NULL,                       -- e.g. /uploads/properties/SMR-0001-1.jpg
-  is_primary   TINYINT(1)   NOT NULL DEFAULT 0,
-  sort_order   SMALLINT UNSIGNED NOT NULL DEFAULT 0,
-  created_at   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_images_property FOREIGN KEY (property_id) REFERENCES properties(id) ON DELETE CASCADE,
-  INDEX idx_images_property (property_id)
-) ENGINE=InnoDB;
-
--- ------------------------------------------------------------
--- 4. Survey numbers (plot / land listings)
--- ------------------------------------------------------------
-CREATE TABLE property_survey_numbers (
-  id              INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  property_id     INT UNSIGNED NOT NULL,
-  survey_number   VARCHAR(100) NOT NULL,                    -- e.g. "369/2A1"
-  CONSTRAINT fk_survey_property FOREIGN KEY (property_id) REFERENCES properties(id) ON DELETE CASCADE,
-  INDEX idx_survey_property (property_id)
-) ENGINE=InnoDB;
-
--- ------------------------------------------------------------
--- 5. Individual plots inside a layout
--- ------------------------------------------------------------
-CREATE TABLE property_plots (
-  id             INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  property_id    INT UNSIGNED NOT NULL,
-  plot_number    SMALLINT UNSIGNED NOT NULL,
-  area_sq_ft     DECIMAL(10,2) NOT NULL,
-  survey_number  VARCHAR(100) NULL,
-  CONSTRAINT fk_plots_property FOREIGN KEY (property_id) REFERENCES properties(id) ON DELETE CASCADE,
-  UNIQUE KEY uq_plot_per_property (property_id, plot_number)
-) ENGINE=InnoDB;
-
--- ------------------------------------------------------------
--- 6. Road details (one line each, e.g. "24 feet road")
--- ------------------------------------------------------------
-CREATE TABLE property_road_details (
-  id           INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  property_id  INT UNSIGNED NOT NULL,
-  description  VARCHAR(255) NOT NULL,
-  sort_order   SMALLINT UNSIGNED NOT NULL DEFAULT 0,
-  CONSTRAINT fk_roads_property FOREIGN KEY (property_id) REFERENCES properties(id) ON DELETE CASCADE,
-  INDEX idx_roads_property (property_id)
-) ENGINE=InnoDB;
-
--- ------------------------------------------------------------
--- 7. Nearby places with optional distance
--- ------------------------------------------------------------
-CREATE TABLE property_nearby_places (
-  id             INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  property_id    INT UNSIGNED NOT NULL,
-  place_name     VARCHAR(150) NOT NULL,
-  distance_text  VARCHAR(100) NULL,                         -- e.g. "700 ft from site"
-  CONSTRAINT fk_nearby_property FOREIGN KEY (property_id) REFERENCES properties(id) ON DELETE CASCADE,
-  INDEX idx_nearby_property (property_id)
-) ENGINE=InnoDB;
-
--- ------------------------------------------------------------
--- 8. Amenities and features (both are short tag lists)
--- ------------------------------------------------------------
-CREATE TABLE property_tags (
-  id           INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  property_id  INT UNSIGNED NOT NULL,
-  tag_type     ENUM('amenity', 'feature') NOT NULL,
-  label        VARCHAR(150) NOT NULL,
-  CONSTRAINT fk_tags_property FOREIGN KEY (property_id) REFERENCES properties(id) ON DELETE CASCADE,
-  INDEX idx_tags_property (property_id, tag_type)
-) ENGINE=InnoDB;
-
--- ------------------------------------------------------------
--- 9. Enquiries (from the "Interested in this property?" form)
--- ------------------------------------------------------------
-CREATE TABLE enquiries (
-  id           INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  property_id  INT UNSIGNED NULL,                           -- NULL if sent from general contact page
-  name         VARCHAR(150) NOT NULL,
-  phone        VARCHAR(20)  NOT NULL,
-  email        VARCHAR(150) NULL,
-  address      VARCHAR(255) NULL,
-  message      TEXT         NULL,
-  status       ENUM('new', 'contacted', 'closed') NOT NULL DEFAULT 'new',
-  created_at   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_enquiries_property FOREIGN KEY (property_id) REFERENCES properties(id) ON DELETE SET NULL,
-  INDEX idx_enquiries_status (status, created_at)
-) ENGINE=InnoDB;
-
--- ------------------------------------------------------------
--- 10. Audit log (who changed what, for edit/delete history)
--- ------------------------------------------------------------
 CREATE TABLE audit_logs (
-  id           BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  admin_id     INT UNSIGNED NULL,
-  action       ENUM('create', 'update', 'delete', 'approve', 'reject', 'login') NOT NULL,
-  entity       VARCHAR(50)  NOT NULL,                       -- e.g. 'property'
-  entity_id    INT UNSIGNED NULL,
-  details      JSON         NULL,
-  created_at   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_audit_admin FOREIGN KEY (admin_id) REFERENCES admins(id) ON DELETE SET NULL,
-  INDEX idx_audit_entity (entity, entity_id)
-) ENGINE=InnoDB;
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  admin_id INT UNSIGNED DEFAULT NULL,
+  action VARCHAR(40) NOT NULL,
+  entity VARCHAR(50) NOT NULL,
+  entity_id INT UNSIGNED DEFAULT NULL,
+  details JSON DEFAULT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  ip VARCHAR(45) DEFAULT NULL,
+  PRIMARY KEY (id),
+  KEY fk_audit_admin (admin_id),
+  KEY idx_audit_entity (entity, entity_id),
+  CONSTRAINT fk_audit_admin FOREIGN KEY (admin_id)
+    REFERENCES admins (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- ------------------------------------------------------------
--- Seed: first super admin (password hash must be generated by
--- the backend with bcrypt - do NOT store plain text here).
--- ------------------------------------------------------------
--- INSERT INTO admins (name, email, password_hash, role)
--- VALUES ('Super Admin', 'admin@realestate.com', '<bcrypt-hash>', 'super_admin');
+-- ============================================================
+-- PROPERTIES (5 tables)
+-- ============================================================
+
+CREATE TABLE properties (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  property_code VARCHAR(20) NOT NULL,
+  name VARCHAR(200) NOT NULL,
+  description TEXT,
+  listing_type ENUM('buy','sell') NOT NULL,
+  property_type ENUM('house','apartment','villa','farm_house','land','plot') NOT NULL,
+  location VARCHAR(255) NOT NULL,
+  map_url VARCHAR(500) DEFAULT NULL,
+  price DECIMAL(14,2) NOT NULL,
+  price_unit ENUM('total','per_sqft') NOT NULL DEFAULT 'total',
+  area DECIMAL(12,2) DEFAULT NULL,
+  area_unit VARCHAR(20) NOT NULL DEFAULT 'sq.ft',
+  bedrooms TINYINT UNSIGNED DEFAULT NULL,
+  bathrooms TINYINT UNSIGNED DEFAULT NULL,
+  parking TINYINT UNSIGNED DEFAULT NULL,
+  furnishing ENUM('Unfurnished','Semi-furnished','Fully furnished','N/A') DEFAULT NULL,
+  facing ENUM('North','South','East','West') DEFAULT NULL,
+  frontage VARCHAR(30) DEFAULT NULL,
+  road_width VARCHAR(30) DEFAULT NULL,
+  developer_name VARCHAR(150) DEFAULT NULL,
+  total_plots INT UNSIGNED DEFAULT NULL,
+  approval_status VARCHAR(100) DEFAULT NULL,
+  approval_number VARCHAR(100) DEFAULT NULL,
+  video_url VARCHAR(500) DEFAULT NULL,
+  is_featured TINYINT(1) NOT NULL DEFAULT 0,
+  is_pinned TINYINT(1) NOT NULL DEFAULT 0,
+  display_order INT NOT NULL DEFAULT 0,
+  contact_name VARCHAR(150) DEFAULT NULL,
+  contact_phone VARCHAR(20) DEFAULT NULL,
+  contact_email VARCHAR(150) DEFAULT NULL,
+  status ENUM('pending','approved','rejected') NOT NULL DEFAULT 'approved',
+  source ENUM('admin','seller') NOT NULL DEFAULT 'admin',
+  posted_at DATE DEFAULT NULL,
+  created_by INT UNSIGNED DEFAULT NULL,
+  approved_by INT UNSIGNED DEFAULT NULL,
+  approved_at DATETIME DEFAULT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  deleted_at DATETIME DEFAULT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY property_code (property_code),
+  KEY fk_properties_created_by (created_by),
+  KEY fk_properties_approved_by (approved_by),
+  KEY idx_props_public (status, deleted_at, listing_type, property_type),
+  KEY idx_props_location (location),
+  KEY idx_props_price (price),
+  CONSTRAINT fk_properties_approved_by FOREIGN KEY (approved_by)
+    REFERENCES admins (id) ON DELETE SET NULL,
+  CONSTRAINT fk_properties_created_by FOREIGN KEY (created_by)
+    REFERENCES admins (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE property_images (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  property_id INT UNSIGNED NOT NULL,
+  image_path VARCHAR(500) NOT NULL,
+  is_primary TINYINT(1) NOT NULL DEFAULT 0,
+  sort_order SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_images_property (property_id),
+  CONSTRAINT fk_images_property FOREIGN KEY (property_id)
+    REFERENCES properties (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE property_videos (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  property_id INT UNSIGNED NOT NULL,
+  video_type ENUM('upload','link') NOT NULL,
+  video_url VARCHAR(500) NOT NULL,
+  sort_order SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_videos_property (property_id),
+  CONSTRAINT fk_videos_property FOREIGN KEY (property_id)
+    REFERENCES properties (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE property_info (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  property_id INT UNSIGNED NOT NULL,
+  label VARCHAR(100) NOT NULL,
+  value VARCHAR(300) DEFAULT NULL,
+  sort_order SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_info_property (property_id),
+  CONSTRAINT fk_info_property FOREIGN KEY (property_id)
+    REFERENCES properties (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE property_tags (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  property_id INT UNSIGNED NOT NULL,
+  tag_type ENUM('amenity','feature') NOT NULL,
+  label VARCHAR(150) NOT NULL,
+  PRIMARY KEY (id),
+  KEY idx_tags_property (property_id, tag_type),
+  CONSTRAINT fk_tags_property FOREIGN KEY (property_id)
+    REFERENCES properties (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ============================================================
+-- ENQUIRIES (2 tables)
+-- ============================================================
+
+CREATE TABLE enquiries (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  property_id INT UNSIGNED DEFAULT NULL,
+  name VARCHAR(150) NOT NULL,
+  phone VARCHAR(20) NOT NULL,
+  email VARCHAR(150) DEFAULT NULL,
+  address VARCHAR(255) DEFAULT NULL,
+  message TEXT,
+  status ENUM('new','contacted','closed') NOT NULL DEFAULT 'new',
+  source VARCHAR(100) DEFAULT NULL,
+  property_text VARCHAR(200) DEFAULT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY fk_enquiries_property (property_id),
+  KEY idx_enquiries_status (status, created_at),
+  CONSTRAINT fk_enquiries_property FOREIGN KEY (property_id)
+    REFERENCES properties (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE enquiry_notes (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  enquiry_id INT UNSIGNED NOT NULL,
+  note TEXT NOT NULL,
+  author_name VARCHAR(100) NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT NULL,
+  updated_by VARCHAR(100) DEFAULT NULL,
+  PRIMARY KEY (id),
+  KEY idx_enquiry_notes_enquiry (enquiry_id),
+  CONSTRAINT fk_enquiry_notes_enquiry FOREIGN KEY (enquiry_id)
+    REFERENCES enquiries (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ============================================================
+-- WEBSITE CONTENT (4 tables: settings, text, hero, about)
+-- ============================================================
+
+CREATE TABLE site_settings (
+  setting_key VARCHAR(50) NOT NULL,
+  setting_value VARCHAR(255) NOT NULL,
+  PRIMARY KEY (setting_key)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE page_content (
+  content_key VARCHAR(100) NOT NULL,
+  content_value TEXT,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (content_key)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE hero_slides (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  slide_type ENUM('property','image','video') NOT NULL,
+  property_id INT UNSIGNED DEFAULT NULL,
+  media_path VARCHAR(500) DEFAULT NULL,
+  caption VARCHAR(200) DEFAULT NULL,
+  sort_order SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY fk_hero_property (property_id),
+  CONSTRAINT fk_hero_property FOREIGN KEY (property_id)
+    REFERENCES properties (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE about_blocks (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  heading TEXT,
+  intro TEXT,
+  body TEXT,
+  sort_order SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  image_path VARCHAR(500) DEFAULT NULL,
+  image_position VARCHAR(10) NOT NULL DEFAULT 'left',
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE about_images (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  image_path VARCHAR(500) NOT NULL,
+  caption VARCHAR(200) DEFAULT NULL,
+  sort_order SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
